@@ -1,0 +1,576 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "@vocab": "https://open-orbit.github.io/vocabulary/0.2.0-draft.1#",
+    "orbit": "https://open-orbit.github.io/vocabulary/0.2.0-draft.1#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "wasDerivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "twin": {
+      "@id": "orbit:twin",
+      "@type": "@id"
+    },
+    "system": {
+      "@id": "orbit:system",
+      "@type": "@id"
+    },
+    "uri": {
+      "@id": "orbit:uri",
+      "@type": "@id"
+    },
+    "from": {
+      "@id": "orbit:from",
+      "@type": "@id"
+    },
+    "to": {
+      "@id": "orbit:to",
+      "@type": "@id"
+    },
+    "predicate": {
+      "@id": "orbit:predicate",
+      "@type": "@id"
+    },
+    "target": {
+      "@id": "orbit:target",
+      "@type": "@id"
+    },
+    "href": {
+      "@id": "orbit:href",
+      "@type": "@id"
+    },
+    "crs": {
+      "@id": "orbit:crs",
+      "@type": "@id"
+    },
+    "frame": {
+      "@id": "orbit:frame",
+      "@type": "@id"
+    },
+    "workspace": {
+      "@id": "orbit:workspace",
+      "@type": "@id"
+    },
+    "schedule": {
+      "@id": "orbit:schedule",
+      "@type": "@id"
+    },
+    "predecessor": {
+      "@id": "orbit:predecessor",
+      "@type": "@id"
+    },
+    "successor": {
+      "@id": "orbit:successor",
+      "@type": "@id"
+    },
+    "calendar": {
+      "@id": "orbit:calendar",
+      "@type": "@id"
+    },
+    "constraintType": {
+      "@id": "orbit:constraintType",
+      "@type": "@id"
+    },
+    "actor": {
+      "@id": "orbit:actor",
+      "@type": "@id"
+    },
+    "proposal": {
+      "@id": "orbit:proposal",
+      "@type": "@id"
+    },
+    "decision": {
+      "@id": "orbit:decision",
+      "@type": "@id"
+    },
+    "property": {
+      "@id": "orbit:property",
+      "@type": "@id"
+    },
+    "subject": {
+      "@id": "orbit:subject",
+      "@type": "@id"
+    },
+    "resource": {
+      "@id": "orbit:resource",
+      "@type": "@id"
+    },
+    "supersedes": {
+      "@id": "orbit:supersedes",
+      "@type": "@id"
+    },
+    "model": {
+      "@id": "orbit:model",
+      "@type": "@id"
+    },
+    "scenario": {
+      "@id": "orbit:scenario",
+      "@type": "@id"
+    },
+    "metric": {
+      "@id": "orbit:metric",
+      "@type": "@id"
+    },
+    "activities": {
+      "@id": "orbit:activities",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "evidence": {
+      "@id": "orbit:evidence",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "inputs": {
+      "@id": "orbit:inputs",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "effectiveAt": {
+      "@id": "orbit:effectiveAt",
+      "@type": "xsd:dateTime"
+    },
+    "recordedAt": {
+      "@id": "orbit:recordedAt",
+      "@type": "xsd:dateTime"
+    },
+    "phenomenonTime": {
+      "@id": "orbit:phenomenonTime",
+      "@type": "xsd:dateTime"
+    },
+    "computedAt": {
+      "@id": "orbit:computedAt",
+      "@type": "xsd:dateTime"
+    },
+    "createdAt": {
+      "@id": "orbit:createdAt",
+      "@type": "xsd:dateTime"
+    },
+    "decidedAt": {
+      "@id": "orbit:decidedAt",
+      "@type": "xsd:dateTime"
+    },
+    "start": {
+      "@id": "orbit:start",
+      "@type": "xsd:dateTime"
+    },
+    "end": {
+      "@id": "orbit:end",
+      "@type": "xsd:dateTime"
+    },
+    "axes": {
+      "@id": "orbit:axes",
+      "@container": "@list"
+    },
+    "eastNorthMetres": {
+      "@id": "orbit:eastNorthMetres",
+      "@container": "@list"
+    },
+    "lowerEastNorthMetres": {
+      "@id": "orbit:lowerEastNorthMetres",
+      "@container": "@list"
+    },
+    "upperEastNorthMetres": {
+      "@id": "orbit:upperEastNorthMetres",
+      "@container": "@list"
+    }
+  },
+  "@id": "urn:example:projection:site:r2",
+  "@graph": [
+    {
+      "@id": "urn:example:projection:site:r2",
+      "@type": "orbit:Snapshot",
+      "twin": "urn:example:site",
+      "revision": "r2",
+      "specificationVersion": "0.2.0-draft.1",
+      "createdAt": "2026-01-19T12:00:00Z",
+      "module": [
+        "ORBIT-MOD-CORE",
+        "ORBIT-MOD-EXECUTION",
+        "ORBIT-MOD-GEOMETRY",
+        "ORBIT-MOD-OBSERVATIONS",
+        "ORBIT-MOD-RESOURCES",
+        "ORBIT-MOD-SCHEDULING",
+        "ORBIT-MOD-SIMULATION",
+        "ORBIT-MOD-SPATIAL",
+        "ORBIT-MOD-STATE"
+      ],
+      "previousRevision": "r1"
+    },
+    {
+      "@id": "urn:example:source:1",
+      "@type": "prov:Entity",
+      "system": "urn:example:system:ifc",
+      "revision": "model-2",
+      "uri": "https://data.example/ifc/export-2"
+    },
+    {
+      "@id": "urn:example:source:schedule",
+      "@type": "prov:Entity",
+      "system": "urn:example:system:scheduler",
+      "revision": "baseline-2",
+      "uri": "https://data.example/schedule/baseline-2"
+    },
+    {
+      "@id": "urn:example:source:observations",
+      "@type": "prov:Entity",
+      "system": "urn:example:system:field-inspection",
+      "revision": "observations-1",
+      "uri": "https://data.example/observations/1"
+    },
+    {
+      "@id": "urn:example:source:planner",
+      "@type": "prov:Entity",
+      "system": "urn:example:system:execution-planner",
+      "revision": "report-2",
+      "uri": "https://data.example/plans/report-2"
+    },
+    {
+      "@id": "urn:example:record:crane-pad",
+      "@type": "orbit:asset",
+      "nativeId": "crane-pad",
+      "wasDerivedFrom": [
+        "urn:example:source:1"
+      ],
+      "name": "Crane pad"
+    },
+    {
+      "@id": "urn:example:record:representation",
+      "@type": "orbit:representation",
+      "nativeId": "representation",
+      "wasDerivedFrom": [
+        "urn:example:source:1"
+      ],
+      "target": "urn:example:record:crane-pad",
+      "href": "urn:example:representation:control",
+      "mediaType": "model/gltf+json"
+    },
+    {
+      "@id": "urn:example:record:site-frame",
+      "@type": "orbit:frame",
+      "nativeId": "site-frame",
+      "wasDerivedFrom": [
+        "urn:example:source:1"
+      ],
+      "crs": "http://www.opengis.net/def/crs/EPSG/0/32618",
+      "axes": [
+        "easting",
+        "northing"
+      ],
+      "unit": "m"
+    },
+    {
+      "@id": "urn:example:record:position",
+      "@type": "orbit:position",
+      "nativeId": "position",
+      "wasDerivedFrom": [
+        "urn:example:source:1"
+      ],
+      "target": "urn:example:record:crane-pad",
+      "frame": "urn:example:record:site-frame",
+      "eastNorthMetres": [
+        499996,
+        4500003
+      ]
+    },
+    {
+      "@id": "urn:example:record:staging-area",
+      "@type": "orbit:workspace",
+      "nativeId": "staging-area",
+      "wasDerivedFrom": [
+        "urn:example:source:1"
+      ],
+      "frame": "urn:example:record:site-frame",
+      "lowerEastNorthMetres": [
+        499990,
+        4500000
+      ],
+      "upperEastNorthMetres": [
+        500010,
+        4500020
+      ]
+    },
+    {
+      "@id": "urn:example:record:schedule",
+      "@type": "orbit:schedule",
+      "nativeId": "schedule",
+      "wasDerivedFrom": [
+        "urn:example:source:schedule"
+      ],
+      "title": "Construction baseline"
+    },
+    {
+      "@id": "urn:example:record:calendar",
+      "@type": "orbit:calendar",
+      "nativeId": "calendar",
+      "wasDerivedFrom": [
+        "urn:example:source:schedule"
+      ],
+      "schedule": "urn:example:record:schedule",
+      "timeZone": "America/New_York",
+      "definition": "https://data.example/calendars/morning"
+    },
+    {
+      "@id": "urn:example:record:setup",
+      "@type": "orbit:activity",
+      "nativeId": "setup",
+      "wasDerivedFrom": [
+        "urn:example:source:schedule"
+      ],
+      "schedule": "urn:example:record:schedule",
+      "name": "Prepare pad"
+    },
+    {
+      "@id": "urn:example:record:install",
+      "@type": "orbit:activity",
+      "nativeId": "install",
+      "wasDerivedFrom": [
+        "urn:example:source:schedule"
+      ],
+      "schedule": "urn:example:record:schedule",
+      "name": "Install beam",
+      "window": {
+        "start": "2026-01-19T09:00:00Z",
+        "end": "2026-01-19T11:00:00Z"
+      }
+    },
+    {
+      "@id": "urn:example:record:dependency",
+      "@type": "orbit:precedence",
+      "nativeId": "dependency",
+      "wasDerivedFrom": [
+        "urn:example:source:schedule"
+      ],
+      "predecessor": "urn:example:record:setup",
+      "successor": "urn:example:record:install",
+      "relation": "finish-to-start",
+      "lagMinutes": 60,
+      "lagBasis": "working",
+      "calendar": "urn:example:record:calendar"
+    },
+    {
+      "@id": "urn:example:record:install-package",
+      "@type": "orbit:work-package",
+      "nativeId": "install-package",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "workspace": "urn:example:record:staging-area",
+      "activities": [
+        "urn:example:record:install"
+      ],
+      "window": {
+        "start": "2026-01-19T09:00:00Z",
+        "end": "2026-01-19T11:00:00Z"
+      }
+    },
+    {
+      "@id": "urn:example:record:access",
+      "@type": "orbit:constraint",
+      "nativeId": "access",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "target": "urn:example:record:install-package",
+      "constraintType": "urn:example:constraint:access-restriction",
+      "window": {
+        "start": "2026-01-19T09:00:00Z",
+        "end": "2026-01-19T11:00:00Z"
+      },
+      "evidence": [
+        "urn:example:source:1"
+      ]
+    },
+    {
+      "@id": "urn:example:record:proposal",
+      "@type": "orbit:proposal",
+      "nativeId": "proposal",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "target": "urn:example:record:install-package",
+      "baselineRevision": "r2",
+      "proposedWindow": {
+        "start": "2026-01-19T09:00:00Z",
+        "end": "2026-01-19T11:00:00Z"
+      },
+      "actor": "urn:example:actor:agent",
+      "createdAt": "2026-01-19T10:50:00Z"
+    },
+    {
+      "@id": "urn:example:record:decision",
+      "@type": "orbit:decision",
+      "nativeId": "decision",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "proposal": "urn:example:record:proposal",
+      "actor": "urn:example:actor:reviewer",
+      "outcome": "approved",
+      "decidedAt": "2026-01-19T11:00:00Z"
+    },
+    {
+      "@id": "urn:example:record:authorization",
+      "@type": "orbit:authorization",
+      "nativeId": "authorization",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "decision": "urn:example:record:decision",
+      "actor": "urn:example:actor:authority",
+      "permission": "allow",
+      "action": "apply-proposal",
+      "window": {
+        "start": "2026-01-19T11:00:00Z",
+        "end": "2026-01-19T12:00:00Z"
+      }
+    },
+    {
+      "@id": "urn:example:record:plan",
+      "@type": "orbit:state-assertion",
+      "nativeId": "plan",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "subject": "urn:example:record:install",
+      "property": "urn:example:property:progress",
+      "assertionKind": "planned",
+      "value": 1,
+      "effectiveAt": "2026-01-19T11:00:00Z",
+      "recordedAt": "2026-01-19T09:00:00Z"
+    },
+    {
+      "@id": "urn:example:record:actual",
+      "@type": "orbit:state-assertion",
+      "nativeId": "actual",
+      "wasDerivedFrom": [
+        "urn:example:source:planner",
+        "urn:example:record:corrected"
+      ],
+      "subject": "urn:example:record:install",
+      "property": "urn:example:property:progress",
+      "assertionKind": "actual",
+      "value": 0.3,
+      "effectiveAt": "2026-01-19T10:00:00Z",
+      "recordedAt": "2026-01-19T10:45:00Z",
+      "evidence": [
+        "urn:example:record:corrected"
+      ]
+    },
+    {
+      "@id": "urn:example:record:crane",
+      "@type": "orbit:resource",
+      "nativeId": "crane",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "category": "equipment",
+      "name": "Crane"
+    },
+    {
+      "@id": "urn:example:record:assignment",
+      "@type": "orbit:resource-assignment",
+      "nativeId": "assignment",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "resource": "urn:example:record:crane",
+      "target": "urn:example:record:install",
+      "window": {
+        "start": "2026-01-19T09:00:00Z",
+        "end": "2026-01-19T11:00:00Z"
+      },
+      "amount": 1,
+      "unit": "ea"
+    },
+    {
+      "@id": "urn:example:record:available",
+      "@type": "orbit:availability",
+      "nativeId": "available",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "resource": "urn:example:record:crane",
+      "window": {
+        "start": "2026-01-19T09:00:00Z",
+        "end": "2026-01-19T11:00:00Z"
+      },
+      "status": "known",
+      "amount": 1,
+      "unit": "ea"
+    },
+    {
+      "@id": "urn:example:record:observed",
+      "@type": "orbit:observation",
+      "nativeId": "observed",
+      "wasDerivedFrom": [
+        "urn:example:source:observations"
+      ],
+      "target": "urn:example:record:install",
+      "property": "urn:example:property:progress",
+      "phenomenonTime": "2026-01-19T10:00:00Z",
+      "recordedAt": "2026-01-19T10:15:00Z",
+      "result": 0.25,
+      "unit": "ratio"
+    },
+    {
+      "@id": "urn:example:record:corrected",
+      "@type": "orbit:observation",
+      "nativeId": "corrected",
+      "wasDerivedFrom": [
+        "urn:example:source:observations"
+      ],
+      "target": "urn:example:record:install",
+      "property": "urn:example:property:progress",
+      "phenomenonTime": "2026-01-19T10:00:00Z",
+      "recordedAt": "2026-01-19T10:45:00Z",
+      "result": 0.3,
+      "unit": "ratio",
+      "supersedes": "urn:example:record:observed"
+    },
+    {
+      "@id": "urn:example:record:scenario",
+      "@type": "orbit:scenario",
+      "nativeId": "scenario",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "baselineRevision": "r2",
+      "model": "https://data.example/simulation/1",
+      "assumptions": [
+        "One crane is present for the modeled shift."
+      ],
+      "inputs": [
+        "urn:example:record:available"
+      ]
+    },
+    {
+      "@id": "urn:example:record:simulated-duration",
+      "@type": "orbit:simulation-result",
+      "nativeId": "simulated-duration",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "scenario": "urn:example:record:scenario",
+      "metric": "urn:example:metric:duration",
+      "value": 2,
+      "unit": "h",
+      "computedAt": "2026-01-19T11:30:00Z"
+    },
+    {
+      "@id": "urn:example:record:link",
+      "@type": "orbit:Relationship",
+      "nativeId": "link",
+      "wasDerivedFrom": [
+        "urn:example:source:planner"
+      ],
+      "predicate": "urn:open-orbit:relationship:related-to",
+      "from": "urn:example:record:crane-pad",
+      "to": "urn:example:record:install"
+    }
+  ]
+}

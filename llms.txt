@@ -1,0 +1,6 @@
+# orbit-python
+
+- [README](README.md): Scope and commands
+- [Machine-readable manifest](sdk.json): Supported versions and entry points
+- [AGENTS.md](AGENTS.md): Maintenance and verification
+- [ORBIT specification](https://github.com/open-orbit/orbit/tree/dce4ec5c5df409b11f987a24daaa9f5f34fa69cb): Wire contracts

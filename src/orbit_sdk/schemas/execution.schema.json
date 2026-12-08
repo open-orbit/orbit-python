@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-orbit:schema:0.2.0-draft.1:execution",
+  "title": "ORBIT Execution draft records",
+  "$defs": {
+    "work-package": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "work-package"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "workspace": {
+          "type": "string",
+          "format": "uri"
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "window": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/window"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "workspace",
+        "activities",
+        "window"
+      ],
+      "additionalProperties": false
+    },
+    "constraint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "constraint"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "target": {
+          "type": "string",
+          "format": "uri"
+        },
+        "constraintType": {
+          "type": "string",
+          "format": "uri"
+        },
+        "window": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/window"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "target",
+        "constraintType",
+        "window",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "proposal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "proposal"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "target": {
+          "type": "string",
+          "format": "uri"
+        },
+        "baselineRevision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "proposedWindow": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/window"
+        },
+        "actor": {
+          "type": "string",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(?:\\.\\d{1,6})?(?:Z|(?!-00:00)[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "target",
+        "baselineRevision",
+        "proposedWindow",
+        "actor",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "decision"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "proposal": {
+          "type": "string",
+          "format": "uri"
+        },
+        "actor": {
+          "type": "string",
+          "format": "uri"
+        },
+        "outcome": {
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(?:\\.\\d{1,6})?(?:Z|(?!-00:00)[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "proposal",
+        "actor",
+        "outcome",
+        "decidedAt"
+      ],
+      "additionalProperties": false
+    },
+    "authorization": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "authorization"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "decision": {
+          "type": "string",
+          "format": "uri"
+        },
+        "actor": {
+          "type": "string",
+          "format": "uri"
+        },
+        "permission": {
+          "enum": [
+            "allow",
+            "deny"
+          ]
+        },
+        "action": {
+          "const": "apply-proposal"
+        },
+        "window": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/window"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "decision",
+        "actor",
+        "permission",
+        "action",
+        "window"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/work-package"
+    },
+    {
+      "$ref": "#/$defs/constraint"
+    },
+    {
+      "$ref": "#/$defs/proposal"
+    },
+    {
+      "$ref": "#/$defs/decision"
+    },
+    {
+      "$ref": "#/$defs/authorization"
+    }
+  ]
+}

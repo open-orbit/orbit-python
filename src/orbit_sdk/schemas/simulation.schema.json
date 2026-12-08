@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-orbit:schema:0.2.0-draft.1:simulation",
+  "title": "ORBIT Simulation draft records",
+  "$defs": {
+    "scenario": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "scenario"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "baselineRevision": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "model": {
+          "type": "string",
+          "format": "uri"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "baselineRevision",
+        "model",
+        "assumptions",
+        "inputs"
+      ],
+      "additionalProperties": false
+    },
+    "simulation-result": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "simulation-result"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "scenario": {
+          "type": "string",
+          "format": "uri"
+        },
+        "metric": {
+          "type": "string",
+          "format": "uri"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "computedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(?:\\.\\d{1,6})?(?:Z|(?!-00:00)[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "scenario",
+        "metric",
+        "value",
+        "unit",
+        "computedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/scenario"
+    },
+    {
+      "$ref": "#/$defs/simulation-result"
+    }
+  ]
+}

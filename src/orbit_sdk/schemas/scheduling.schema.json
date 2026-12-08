@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-orbit:schema:0.2.0-draft.1:scheduling",
+  "title": "ORBIT Scheduling draft records",
+  "$defs": {
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "schedule"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "calendar": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "calendar"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "schedule": {
+          "type": "string",
+          "format": "uri"
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "definition": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "schedule",
+        "timeZone",
+        "definition"
+      ],
+      "additionalProperties": false
+    },
+    "activity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "activity"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "schedule": {
+          "type": "string",
+          "format": "uri"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "window": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/window"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "schedule",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "precedence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "precedence"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "predecessor": {
+          "type": "string",
+          "format": "uri"
+        },
+        "successor": {
+          "type": "string",
+          "format": "uri"
+        },
+        "relation": {
+          "enum": [
+            "finish-to-start",
+            "finish-to-finish",
+            "start-to-start",
+            "start-to-finish"
+          ]
+        },
+        "lagMinutes": {
+          "type": "integer"
+        },
+        "lagBasis": {
+          "enum": [
+            "elapsed",
+            "working"
+          ]
+        },
+        "calendar": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "predecessor",
+        "successor",
+        "relation",
+        "lagMinutes",
+        "lagBasis"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "lagBasis": {
+                "const": "working"
+              }
+            },
+            "required": [
+              "lagBasis"
+            ]
+          },
+          "then": {
+            "required": [
+              "calendar"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "calendar"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/schedule"
+    },
+    {
+      "$ref": "#/$defs/calendar"
+    },
+    {
+      "$ref": "#/$defs/activity"
+    },
+    {
+      "$ref": "#/$defs/precedence"
+    }
+  ]
+}

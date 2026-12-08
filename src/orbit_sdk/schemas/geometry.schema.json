@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-orbit:schema:0.2.0-draft.1:geometry",
+  "title": "ORBIT Geometry draft records",
+  "$defs": {
+    "representation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "representation"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "target": {
+          "type": "string",
+          "format": "uri"
+        },
+        "href": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mediaType": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9.+-]*/[a-zA-Z0-9][a-zA-Z0-9.+-]*$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "target",
+        "href",
+        "mediaType"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/representation"
+    }
+  ]
+}

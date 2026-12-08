@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-orbit:schema:0.2.0-draft.1:spatial",
+  "title": "ORBIT Spatial draft records",
+  "$defs": {
+    "frame": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "frame"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "crs": {
+          "type": "string",
+          "format": "uri"
+        },
+        "axes": {
+          "const": [
+            "easting",
+            "northing"
+          ]
+        },
+        "unit": {
+          "const": "m"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "crs",
+        "axes",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "position"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "target": {
+          "type": "string",
+          "format": "uri"
+        },
+        "frame": {
+          "type": "string",
+          "format": "uri"
+        },
+        "eastNorthMetres": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "target",
+        "frame",
+        "eastNorthMetres"
+      ],
+      "additionalProperties": false
+    },
+    "workspace": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "workspace"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "frame": {
+          "type": "string",
+          "format": "uri"
+        },
+        "lowerEastNorthMetres": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "upperEastNorthMetres": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "frame",
+        "lowerEastNorthMetres",
+        "upperEastNorthMetres"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/frame"
+    },
+    {
+      "$ref": "#/$defs/position"
+    },
+    {
+      "$ref": "#/$defs/workspace"
+    }
+  ]
+}

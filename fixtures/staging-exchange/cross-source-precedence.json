@@ -1,0 +1,67 @@
+{
+  "profile": "ORBIT-PROFILE-STAGING",
+  "version": "0.1.0",
+  "sources": [
+    {
+      "id": "model",
+      "kind": "model",
+      "system": "Synthetic IFC model",
+      "revision": "baseline-01",
+      "uri": "https://example.invalid/site.ifc"
+    },
+    {
+      "id": "schedule",
+      "kind": "schedule",
+      "system": "Synthetic MSPDI schedule",
+      "revision": "baseline-01",
+      "uri": "https://example.invalid/schedule.xml"
+    },
+    {
+      "id": "other-schedule",
+      "kind": "schedule",
+      "system": "Synthetic MSPDI schedule",
+      "revision": "baseline-01",
+      "uri": "https://example.invalid/other.xml"
+    }
+  ],
+  "assets": [
+    {
+      "id": "staging-a",
+      "source": "model",
+      "nativeId": "0000000000000000000002",
+      "position": {
+        "crs": "EPSG:32618",
+        "eastNorthMetres": [
+          499996,
+          4500003
+        ]
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "prep",
+      "source": "schedule",
+      "nativeId": "10"
+    },
+    {
+      "id": "delivery",
+      "source": "other-schedule",
+      "nativeId": "20"
+    }
+  ],
+  "stagingLinks": [
+    {
+      "asset": "staging-a",
+      "activity": "delivery"
+    }
+  ],
+  "precedence": [
+    {
+      "predecessor": "prep",
+      "successor": "delivery",
+      "type": "finish-to-start",
+      "elapsedLagMinutes": 60
+    }
+  ]
+}

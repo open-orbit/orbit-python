@@ -1,0 +1,157 @@
+{
+  "format": "ORBIT-COMPOSED-TWIN",
+  "specificationVersion": "0.2.0-draft.1",
+  "twinId": "urn:example:site",
+  "revision": "r2",
+  "createdAt": "2026-01-19T12:00:00Z",
+  "modules": {
+    "ORBIT-MOD-CORE": "0.2.0-draft.1",
+    "ORBIT-MOD-SPATIAL": "0.2.0-draft.1",
+    "ORBIT-MOD-SCHEDULING": "0.2.0-draft.1",
+    "ORBIT-MOD-EXECUTION": "0.2.0-draft.1"
+  },
+  "sources": [
+    {
+      "id": "urn:example:source:1",
+      "system": "urn:example:site-system",
+      "revision": "export-2",
+      "uri": "https://data.example/exports/2"
+    }
+  ],
+  "entities": [
+    {
+      "id": "urn:example:record:crane-pad",
+      "kind": "asset",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "crane-pad"
+      },
+      "name": "Crane pad"
+    },
+    {
+      "id": "urn:example:record:site-frame",
+      "kind": "frame",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "site-frame"
+      },
+      "crs": "http://www.opengis.net/def/crs/EPSG/0/32618",
+      "axes": [
+        "easting",
+        "northing"
+      ],
+      "unit": "m"
+    },
+    {
+      "id": "urn:example:record:staging-area",
+      "kind": "workspace",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "staging-area"
+      },
+      "frame": "urn:example:record:site-frame",
+      "lowerEastNorthMetres": [
+        499990,
+        4500000
+      ],
+      "upperEastNorthMetres": [
+        500010,
+        4500020
+      ]
+    },
+    {
+      "id": "urn:example:record:schedule",
+      "kind": "schedule",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "schedule"
+      },
+      "title": "Construction baseline"
+    },
+    {
+      "id": "urn:example:record:setup",
+      "kind": "activity",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "setup"
+      },
+      "schedule": "urn:example:record:schedule",
+      "name": "Prepare pad"
+    },
+    {
+      "id": "urn:example:record:install",
+      "kind": "activity",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "install"
+      },
+      "schedule": "urn:example:record:schedule",
+      "name": "Install beam",
+      "window": {
+        "start": "2026-01-19T09:00:00Z",
+        "end": "2026-01-19T11:00:00Z"
+      }
+    },
+    {
+      "id": "urn:example:record:install-package",
+      "kind": "work-package",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "install-package"
+      },
+      "workspace": "urn:example:record:staging-area",
+      "activities": [
+        "urn:example:record:install"
+      ],
+      "window": {
+        "start": "2026-01-19T09:00:00Z",
+        "end": "2026-01-19T11:00:00Z"
+      }
+    },
+    {
+      "id": "urn:example:record:proposal",
+      "kind": "proposal",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "proposal"
+      },
+      "target": "urn:example:record:install-package",
+      "baselineRevision": "r2",
+      "proposedWindow": {
+        "start": "2026-01-19T09:00:00Z",
+        "end": "2026-01-19T11:00:00Z"
+      },
+      "actor": "urn:example:actor:agent",
+      "createdAt": "2026-01-19T10:50:00Z"
+    },
+    {
+      "id": "urn:example:record:decision",
+      "kind": "decision",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "decision"
+      },
+      "proposal": "urn:example:record:proposal",
+      "actor": "urn:example:actor:reviewer",
+      "outcome": "rejected",
+      "decidedAt": "2026-01-19T11:00:00Z"
+    },
+    {
+      "id": "urn:example:record:authorization",
+      "kind": "authorization",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "authorization"
+      },
+      "decision": "urn:example:record:decision",
+      "actor": "urn:example:actor:authority",
+      "permission": "allow",
+      "action": "apply-proposal",
+      "window": {
+        "start": "2026-01-19T11:00:00Z",
+        "end": "2026-01-19T12:00:00Z"
+      }
+    }
+  ],
+  "relationships": []
+}

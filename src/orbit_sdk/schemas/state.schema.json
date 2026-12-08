@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-orbit:schema:0.2.0-draft.1:state",
+  "title": "ORBIT State draft records",
+  "$defs": {
+    "state-assertion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "const": "state-assertion"
+        },
+        "provenance": {
+          "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/provenance"
+        },
+        "subject": {
+          "type": "string",
+          "format": "uri"
+        },
+        "property": {
+          "type": "string",
+          "format": "uri"
+        },
+        "assertionKind": {
+          "enum": [
+            "planned",
+            "observed",
+            "inferred",
+            "actual"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "effectiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(?:\\.\\d{1,6})?(?:Z|(?!-00:00)[+-]\\d{2}:\\d{2})$"
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(?:\\.\\d{1,6})?(?:Z|(?!-00:00)[+-]\\d{2}:\\d{2})$"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "supersedes": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance",
+        "subject",
+        "property",
+        "assertionKind",
+        "value",
+        "effectiveAt",
+        "recordedAt"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "assertionKind": {
+                "enum": [
+                  "observed",
+                  "inferred",
+                  "actual"
+                ]
+              }
+            },
+            "required": [
+              "assertionKind"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/state-assertion"
+    }
+  ]
+}

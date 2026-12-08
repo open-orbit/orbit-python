@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "status": "reference",
+  "repository": "https://github.com/open-orbit/orbit-python",
+  "specificationSource": "https://github.com/open-orbit/orbit/tree/dce4ec5c5df409b11f987a24daaa9f5f34fa69cb",
+  "supportedSpecificationVersions": [
+    "0.1.0",
+    "0.2.0-draft.1"
+  ],
+  "resources": [
+    "src/orbit_sdk/__init__.py",
+    "src/orbit_sdk/schemas",
+    "fixtures"
+  ],
+  "entryPoints": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "readingList": "llms.txt"
+  },
+  "validationCommand": "python -m unittest discover -s tests -v",
+  "bundledSchemas": {
+    "src/orbit_sdk/schemas/core.schema.json": "6f9fc9e407083f10b9980a37370c9153eabc511acf434d0f5b6b5719b4056b95",
+    "src/orbit_sdk/schemas/execution.schema.json": "e20a38f39ca1139a446456de57b8765628e1643315fb7fc1faa8c6a68b170b96",
+    "src/orbit_sdk/schemas/geometry.schema.json": "6818fd62085be9411c8fbb42a0d4d047299ac83ccdea8838cf3596bcfceb8823",
+    "src/orbit_sdk/schemas/observations.schema.json": "e11326f4732ff783d9fde47f36b1bdfc444e59c24f5b48755630db9d771737a6",
+    "src/orbit_sdk/schemas/package.schema.json": "17619a7382df8681a6bcabe221fd7478f7372d7b23cef9d9379ba9938120dd5e",
+    "src/orbit_sdk/schemas/resources.schema.json": "91264e7fb7f9ad2ada88797badd93938e5e43fb1c1c810bdbfc8c2923a47aa50",
+    "src/orbit_sdk/schemas/revision-published.schema.json": "6b61497746c4623243aba6d13706c35b267c0775ebdcf983d3d691147b60f13b",
+    "src/orbit_sdk/schemas/scheduling.schema.json": "40eadacc183b966e7e5c2398adda688320b0dce477e1af0061e2ba82c763078f",
+    "src/orbit_sdk/schemas/simulation.schema.json": "adf97f43bf5b79a9571c14f5e175a7c2f105ccb92410b1b3ae76a37b0ff0f5cd",
+    "src/orbit_sdk/schemas/spatial.schema.json": "9fad27fd7075ca244dc9b207ee2c73d8e17cd39ab010524e81d9c155cafeab8e",
+    "src/orbit_sdk/schemas/staging-exchange-0.1.0.schema.json": "c65f18f56e5afb07af58d4233714916d96c3d038f087272196d0a0d6e4a0c67f",
+    "src/orbit_sdk/schemas/state.schema.json": "4d58176f60d812999fd5bcbb6487bf7a249df38d9b644ec47474936aa5856e90",
+    "src/orbit_sdk/schemas/twin.schema.json": "564bac369293842c915d89f21bf4fb1219faa6b6cdc7c6b0da04b5b7ced74412"
+  },
+  "ruleSources": {
+    "draft": "https://github.com/open-orbit/orbit/blob/dce4ec5c5df409b11f987a24daaa9f5f34fa69cb/tools/composed_twin.py",
+    "staging": "https://github.com/open-orbit/orbit-validator/blob/ecb532182ba48fedea6645a09951fa6b31378bcd/src/orbit_validator/conformance.py"
+  }
+}

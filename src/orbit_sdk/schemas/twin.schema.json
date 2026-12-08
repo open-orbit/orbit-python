@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-orbit:schema:0.2.0-draft.1:twin",
+  "title": "ORBIT composed twin 0.2.0-draft.1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "ORBIT-COMPOSED-TWIN"
+    },
+    "specificationVersion": {
+      "const": "0.2.0-draft.1"
+    },
+    "twinId": {
+      "type": "string",
+      "format": "uri"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "previousRevision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(?:\\.\\d{1,6})?(?:Z|(?!-00:00)[+-]\\d{2}:\\d{2})$"
+    },
+    "modules": {
+      "type": "object",
+      "properties": {
+        "ORBIT-MOD-CORE": {
+          "const": "0.2.0-draft.1"
+        },
+        "ORBIT-MOD-GEOMETRY": {
+          "const": "0.2.0-draft.1"
+        },
+        "ORBIT-MOD-SPATIAL": {
+          "const": "0.2.0-draft.1"
+        },
+        "ORBIT-MOD-SCHEDULING": {
+          "const": "0.2.0-draft.1"
+        },
+        "ORBIT-MOD-EXECUTION": {
+          "const": "0.2.0-draft.1"
+        },
+        "ORBIT-MOD-STATE": {
+          "const": "0.2.0-draft.1"
+        },
+        "ORBIT-MOD-RESOURCES": {
+          "const": "0.2.0-draft.1"
+        },
+        "ORBIT-MOD-OBSERVATIONS": {
+          "const": "0.2.0-draft.1"
+        },
+        "ORBIT-MOD-SIMULATION": {
+          "const": "0.2.0-draft.1"
+        }
+      },
+      "required": [
+        "ORBIT-MOD-CORE"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "ORBIT-MOD-GEOMETRY": [
+          "ORBIT-MOD-CORE"
+        ],
+        "ORBIT-MOD-SPATIAL": [
+          "ORBIT-MOD-CORE"
+        ],
+        "ORBIT-MOD-SCHEDULING": [
+          "ORBIT-MOD-CORE"
+        ],
+        "ORBIT-MOD-EXECUTION": [
+          "ORBIT-MOD-SCHEDULING",
+          "ORBIT-MOD-SPATIAL"
+        ],
+        "ORBIT-MOD-STATE": [
+          "ORBIT-MOD-CORE"
+        ],
+        "ORBIT-MOD-RESOURCES": [
+          "ORBIT-MOD-CORE"
+        ],
+        "ORBIT-MOD-OBSERVATIONS": [
+          "ORBIT-MOD-CORE",
+          "ORBIT-MOD-STATE"
+        ],
+        "ORBIT-MOD-SIMULATION": [
+          "ORBIT-MOD-EXECUTION",
+          "ORBIT-MOD-STATE"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/source"
+      },
+      "minItems": 1
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/asset"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:geometry#/$defs/representation"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:spatial#/$defs/frame"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:spatial#/$defs/position"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:spatial#/$defs/workspace"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:scheduling#/$defs/schedule"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:scheduling#/$defs/calendar"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:scheduling#/$defs/activity"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:scheduling#/$defs/precedence"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:execution#/$defs/work-package"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:execution#/$defs/constraint"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:execution#/$defs/proposal"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:execution#/$defs/decision"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:execution#/$defs/authorization"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:state#/$defs/state-assertion"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:resources#/$defs/resource"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:resources#/$defs/resource-assignment"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:resources#/$defs/availability"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:observations#/$defs/observation"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:simulation#/$defs/scenario"
+          },
+          {
+            "$ref": "urn:open-orbit:schema:0.2.0-draft.1:simulation#/$defs/simulation-result"
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/relationship"
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:open-orbit:schema:0.2.0-draft.1:core#/$defs/extension"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "specificationVersion",
+    "twinId",
+    "revision",
+    "createdAt",
+    "modules",
+    "sources",
+    "entities",
+    "relationships"
+  ],
+  "additionalProperties": false
+}

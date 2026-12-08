@@ -1,0 +1,38 @@
+{
+  "format": "ORBIT-COMPOSED-TWIN",
+  "specificationVersion": "0.2.0-draft.1",
+  "twinId": "urn:example:site",
+  "revision": "r2",
+  "createdAt": "2026-01-19T12:00:00Z",
+  "modules": {
+    "ORBIT-MOD-CORE": "0.2.0-draft.1"
+  },
+  "sources": [
+    {
+      "id": "urn:example:source:1",
+      "system": "urn:example:site-system",
+      "revision": "export-2",
+      "uri": "https://data.example/exports/2"
+    }
+  ],
+  "entities": [
+    {
+      "id": "urn:example:record:crane-pad",
+      "kind": "asset",
+      "provenance": {
+        "source": "urn:example:source:1",
+        "nativeId": "crane-pad"
+      },
+      "name": "Crane pad"
+    }
+  ],
+  "relationships": [],
+  "extensions": [
+    {
+      "namespace": "urn:example:extension:note",
+      "version": "1",
+      "required": true,
+      "payload": {}
+    }
+  ]
+}
